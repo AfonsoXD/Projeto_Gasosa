@@ -33,6 +33,8 @@ jobs:
   build-android-apk:
     name: Build Android APK (Capacitor)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -81,3 +83,19 @@ jobs:
           name: gasosa-android-apk
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      - name: Prepare APK filename for Release
+        if: github.event_name != 'pull_request'
+        run: cp frontend/android/app/build/outputs/apk/debug/app-debug.apk gasosa-app.apk
+
+      - name: Publish APK to GitHub Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Gasosa Android APK (Latest)
+          body: |
+            Build automático do app **Gasosa** (exclusivo para motos) gerado via Capacitor + GitHub Actions.
+            Baixe diretamente o arquivo `gasosa-app.apk` abaixo e instale no seu celular Android.
+          make_latest: true
+          files: gasosa-app.apk
