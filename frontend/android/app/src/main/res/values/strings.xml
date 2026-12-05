@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gasosa</string>
+    <string name="title_activity_main">Gasosa</string>
+    <string name="package_name">com.afonso.gasosa</string>
+    <string name="custom_url_scheme">com.afonso.gasosa</string>
+</resources>

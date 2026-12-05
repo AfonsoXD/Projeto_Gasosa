@@ -1,0 +1,13 @@
+{
+  "name": "gasosa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gasosa — Calculadora e diagnóstico de consumo de combustível exclusivamente para motos",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test"
+  }
+}

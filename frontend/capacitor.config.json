@@ -1,0 +1,10 @@
+{
+  "appId": "com.afonso.gasosa",
+  "appName": "Gasosa",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
